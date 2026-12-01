@@ -39,6 +39,11 @@ function aedem_defaults() {
 		'stat3_suffix'   => ' dic',
 		'stat3_label'    => 'Día Nacional de la Esclerosis Múltiple',
 
+		// Fotos de "Quiénes somos" (por defecto, fotos de AEDEM incluidas en el tema; se pueden cambiar).
+		'about_img1'     => AEDEM_URI . '/assets/img/fotos/actividad-fisica.jpg',
+		'about_img2'     => AEDEM_URI . '/assets/img/fotos/fisioterapia.jpg',
+		'about_img3'     => AEDEM_URI . '/assets/img/fotos/dia-mundial-ciudad-real.jpg',
+
 		// Colabora.
 		'cta_title'      => 'No hay barreras, sino metas que alcanzar',
 
@@ -119,6 +124,9 @@ function aedem_customize_register( $wp_customize ) {
 				'stat3_num'    => array( __( 'Cifra 3 · número', 'aedem' ), 'text' ),
 				'stat3_suffix' => array( __( 'Cifra 3 · sufijo', 'aedem' ), 'text' ),
 				'stat3_label'  => array( __( 'Cifra 3 · texto', 'aedem' ), 'text' ),
+				'about_img1'   => array( __( 'Foto 1 (grande)', 'aedem' ), 'image' ),
+				'about_img2'   => array( __( 'Foto 2', 'aedem' ), 'image' ),
+				'about_img3'   => array( __( 'Foto 3', 'aedem' ), 'image' ),
 			),
 		),
 		'aedem_more'    => array(
@@ -170,7 +178,7 @@ function aedem_customize_register( $wp_customize ) {
 			$sanitize = 'sanitize_text_field';
 			if ( 'textarea' === $type ) {
 				$sanitize = 'sanitize_textarea_field';
-			} elseif ( 'url' === $type ) {
+			} elseif ( 'url' === $type || 'image' === $type ) {
 				$sanitize = 'esc_url_raw';
 			} elseif ( 'email' === $type ) {
 				$sanitize = 'sanitize_email';
@@ -184,6 +192,10 @@ function aedem_customize_register( $wp_customize ) {
 					'sanitize_callback' => $sanitize,
 				)
 			);
+			if ( 'image' === $type ) {
+				$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'aedem_' . $key, array( 'label' => $label, 'section' => $section_id ) ) );
+				continue;
+			}
 			$wp_customize->add_control(
 				'aedem_' . $key,
 				array(

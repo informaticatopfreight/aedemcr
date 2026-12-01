@@ -20,6 +20,7 @@ $aedem_news = new WP_Query(
 <section class="hero" id="inicio" data-hero>
 	<canvas class="hero__canvas" data-neurons aria-hidden="true"></canvas>
 	<div class="hero__glow" aria-hidden="true"></div>
+	<div class="hero__tri" aria-hidden="true" data-hero-tri><?php echo aedem_mark( 'hero__tri-svg' ); // phpcs:ignore ?></div>
 
 	<div class="container hero__inner">
 		<p class="eyebrow hero__eyebrow" data-hero-fade><span class="dot" aria-hidden="true"></span><?php echo esc_html( aedem_opt( 'hero_eyebrow' ) ); ?></p>
@@ -67,9 +68,21 @@ $aedem_news = new WP_Query(
 
 <section class="about section" id="quienes-somos">
 	<div class="container">
-		<p class="kicker" data-reveal><?php echo esc_html( aedem_opt( 'about_kicker' ) ); ?></p>
-		<p class="about__text" data-highlight><?php echo esc_html( aedem_opt( 'about_text' ) ); ?></p>
-		<a class="link-arrow" href="<?php echo esc_url( aedem_page_url( 'aedemcr/aedemcr-aedem-ciudad-real', '/' ) ); ?>" data-reveal><?php esc_html_e( 'Conoce la asociación', 'aedem' ); ?> <?php echo aedem_icon( 'arrow' ); // phpcs:ignore ?></a>
+		<div class="about__grid">
+			<div class="about__copy">
+				<p class="kicker" data-reveal><?php echo esc_html( aedem_opt( 'about_kicker' ) ); ?></p>
+				<p class="about__text" data-highlight><?php echo esc_html( aedem_opt( 'about_text' ) ); ?></p>
+				<a class="link-arrow" href="<?php echo esc_url( aedem_page_url( 'aedemcr/aedemcr-aedem-ciudad-real', '/' ) ); ?>" data-reveal><?php esc_html_e( 'Conoce la asociación', 'aedem' ); ?> <?php echo aedem_icon( 'arrow' ); // phpcs:ignore ?></a>
+			</div>
+			<div class="about__photos" aria-hidden="true">
+				<?php foreach ( array( 1 => 0.12, 2 => -0.18, 3 => 0.3 ) as $aedem_i => $aedem_speed ) : ?>
+					<?php if ( aedem_opt( "about_img{$aedem_i}" ) ) : ?>
+						<figure class="about__photo about__photo--<?php echo esc_attr( $aedem_i ); ?>" data-speed="<?php echo esc_attr( $aedem_speed ); ?>"><img src="<?php echo esc_url( aedem_opt( "about_img{$aedem_i}" ) ); ?>" alt="" loading="lazy"></figure>
+					<?php endif; ?>
+				<?php endforeach; ?>
+				<?php echo aedem_mark( 'about__tri' ); // phpcs:ignore ?>
+			</div>
+		</div>
 
 		<dl class="stats">
 			<?php for ( $aedem_i = 1; $aedem_i <= 3; $aedem_i++ ) : ?>

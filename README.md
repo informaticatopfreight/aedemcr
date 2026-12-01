@@ -2,7 +2,7 @@
 
 Tema a medida para **AEDEMCR**, la Asociación de Esclerosis Múltiple de Ciudad Real (delegación provincial de AEDEM-COCEMFE).
 
-La idea que lo recorre todo es **el movimiento**: *«Nos movemos porque tú nos mueves»*. Un **hilo naranja**, el color de la esclerosis múltiple, hace de impulso nervioso y atraviesa la web. En la portada, una red de neuronas reacciona al ratón y se ven impulsos que saltan de una neurona a otra. Si haces clic, disparas uno tú.
+La idea que lo recorre todo es **el movimiento**: *«Nos movemos porque tú nos mueves»*. Usa el **logo oficial**, el triángulo rojo con el monograma EM, y sus colores, rojo y negro. Un **hilo rojo** hace de impulso nervioso y atraviesa la web, y el triángulo del logo aparece como motivo gráfico. En la portada, una red de neuronas reacciona al ratón y se ven impulsos que saltan de una neurona a otra. Si haces clic, disparas uno tú.
 
 ![Portada](aedemcr/screenshot.png)
 
@@ -41,7 +41,8 @@ Las direcciones de siempre (`/em/sintomas/`, `/colabora/socio/`…) no cambian, 
 | Dirección, teléfonos, email (recibe los formularios), horario, redes, PayPal, IBAN | Personalizar → AEDEMCR → **Datos de la asociación, contacto y redes** |
 | Textos de los apartados «Esclerosis múltiple», servicios y formas de colaborar de la portada | `aedemcr/inc/content.php` |
 | Texto de cada página (Fisioterapia, Síntomas, Junta directiva…) | Páginas → editar, como siempre |
-| Logo | Personalizar → Identidad del sitio → Logo. Mientras no se suba, sale una marca provisional |
+| Logo | Ya va el oficial de AEDEMCR: el símbolo en la cabecera, el logo completo en el pie y en la intro, y el icono de la pestaña. Para cambiarlo: Personalizar → Identidad del sitio → Logo |
+| Fotos de «Quiénes somos» | Personalizar → AEDEMCR → Portada · Quiénes somos y cifras (fotos 1, 2 y 3) |
 | Menú | Por defecto, el del tema. Para usar uno propio: Apariencia → Menús → marcar «Menú principal» |
 
 **Formularios**: Contacto, Hazte socio/a, Voluntariado y Bolsa de empleo (con currículum adjunto, en PDF o Word de hasta 5 MB). Llegan al email de Personalizar. No guardan datos en la web y tienen antispam sin captcha. También se pueden poner en cualquier página con `[aedem_contacto]`, `[aedem_socio]`, `[aedem_voluntariado]` o `[aedem_empleo]`.
@@ -100,7 +101,9 @@ aedemcr/                   ← el tema (esta carpeta es la que va en el .zip)
 tools/build-zip.sh         ← genera aedemcr.zip
 ```
 
-Colores (`assets/css/main.css`, bloque `:root`): naranja `#ff5b1f`, azul noche `#101a2e`, crema `#faf5ee`, melocotón `#ffe1cf` y azul cielo `#d6e6ff`. Cuando llegue el logo, se ajustan a sus colores si hace falta.
+Colores (`assets/css/main.css`, bloque `:root`): rojo del logo `#e1000f`, negro `#161514`, crema `#f7f3ed`, rosa suave `#fde4e1` y piedra `#ebe5dc`.
+
+**Fotos incluidas** (`assets/img/fotos/`): vienen de aedem.org (sala de fisioterapia, actividad física al aire libre y el collage del Día Mundial de Ciudad Real). Conviene confirmar con AEDEM que se pueden usar, o cambiarlas por fotos propias desde Personalizar.
 
 ## Licencias
 

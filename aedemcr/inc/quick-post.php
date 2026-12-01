@@ -149,18 +149,18 @@ function aedem_quick_post_screen() {
 		.aedem-qp { max-width: 900px; }
 		.aedem-qp__intro { font-size: 15px; max-width: 70ch; }
 		.aedem-qp__card { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; padding: 22px 24px; margin: 18px 0; }
-		.aedem-qp__label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 10px; color: #101a2e; }
+		.aedem-qp__label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 10px; color: #161514; }
 		.aedem-qp__card .aedem-qp__label + input[type="date"], .aedem-qp__card input[type="date"] { margin-bottom: 4px; }
 		.aedem-qp__title { width: 100%; font-size: 20px; padding: 10px 12px; margin-bottom: 18px; }
 		.aedem-qp__photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 16px 0 0; }
 		.aedem-qp__photos li { position: relative; margin: 0; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #f0f0f1; cursor: grab; border: 2px solid transparent; }
-		.aedem-qp__photos li:first-child { border-color: #ff5b1f; }
-		.aedem-qp__photos li:first-child::after { content: "Portada"; position: absolute; left: 6px; top: 6px; background: #ff5b1f; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+		.aedem-qp__photos li:first-child { border-color: #e1000f; }
+		.aedem-qp__photos li:first-child::after { content: "Portada"; position: absolute; left: 6px; top: 6px; background: #e1000f; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
 		.aedem-qp__photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 		.aedem-qp__photos button { position: absolute; right: 6px; top: 6px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; line-height: 26px; padding: 0; }
 		.aedem-qp__photos .is-dragging { opacity: .4; }
-		.aedem-qp__actions .button-primary { background: #ff5b1f; border-color: #e0430b; }
-		.aedem-qp__actions .button-primary:hover { background: #e0430b; }
+		.aedem-qp__actions .button-primary { background: #e1000f; border-color: #b8000c; }
+		.aedem-qp__actions .button-primary:hover { background: #b8000c; }
 		.aedem-qp__ok p { font-size: 15px; }
 	</style>
 	<script>

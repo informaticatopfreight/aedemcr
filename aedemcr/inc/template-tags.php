@@ -146,27 +146,42 @@ function aedem_date( $format = 'j M Y', $post = null ) {
 }
 
 /**
- * Logo: el que se suba en Personalizar → Identidad del sitio; si no, marca + nombre.
+ * Logo: el que se suba en Personalizar → Identidad del sitio; si no, el símbolo oficial de AEDEMCR
+ * (triángulo rojo y monograma EM) con el nombre al lado.
  */
 function aedem_logo() {
 	if ( has_custom_logo() ) {
 		the_custom_logo();
 		return;
 	}
+	$img = AEDEM_URI . '/assets/img/';
 	printf(
-		'<a class="brand" href="%1$s" rel="home" aria-label="%3$s">%2$s<span class="brand__text"><span class="brand__name">AEDEM<b>CR</b></span><span class="brand__tag">%4$s</span></span></a>',
+		'<a class="brand" href="%1$s" rel="home" aria-label="%2$s"><span class="brand__mark"><img class="brand__mark-dark" src="%3$s" alt="" width="775" height="381"><img class="brand__mark-light" src="%4$s" alt="" width="775" height="381"></span><span class="brand__text"><span class="brand__name">AEDEM<b>CR</b></span><span class="brand__tag">%5$s</span></span></a>',
 		esc_url( home_url( '/' ) ),
-		aedem_mark(), // phpcs:ignore
 		esc_attr__( 'AEDEMCR, inicio', 'aedem' ),
-		esc_html__( 'Esclerosis múltiple · Ciudad Real', 'aedem' )
+		esc_url( $img . 'logo-simbolo.png' ),
+		esc_url( $img . 'logo-simbolo-blanco.png' ),
+		esc_html__( 'Esclerosis Múltiple · Ciudad Real', 'aedem' )
 	);
 }
 
 /**
- * Marca provisional: un círculo con el impulso nervioso.
+ * Logo completo oficial (pie, intro). $white = versión para fondo oscuro.
  */
-function aedem_mark( $class = 'brand__mark' ) {
-	return '<svg class="' . esc_attr( $class ) . '" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="currentColor"/><path d="M8 26h8l3-8 5 15 4-11 2 4h10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function aedem_full_logo( $white = false, $class = '' ) {
+	return sprintf(
+		'<img class="%1$s" src="%2$s" alt="%3$s" width="776" height="668" loading="lazy">',
+		esc_attr( $class ),
+		esc_url( AEDEM_URI . '/assets/img/' . ( $white ? 'logo-aedemcr-blanco.png' : 'logo-aedemcr.png' ) ),
+		esc_attr__( 'Asociación Española de Esclerosis Múltiple de Ciudad Real', 'aedem' )
+	);
+}
+
+/**
+ * Triángulo del logo, como motivo gráfico (separadores, estados vacíos…).
+ */
+function aedem_mark( $class = 'tri' ) {
+	return '<svg class="' . esc_attr( $class ) . '" viewBox="0 0 100 87" aria-hidden="true" focusable="false"><path d="M50 0 100 87H0z" fill="currentColor"/></svg>';
 }
 
 /**

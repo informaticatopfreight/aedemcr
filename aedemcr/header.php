@@ -9,7 +9,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#faf5ee">
+	<meta name="theme-color" content="#f7f3ed">
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -20,7 +20,7 @@
 	<div class="loader" aria-hidden="true">
 		<div class="loader__inner">
 			<?php echo aedem_pulse_svg( 'loader__pulse' ); // phpcs:ignore ?>
-			<span class="loader__word"><span>AEDEM</span><b>CR</b></span>
+			<?php echo aedem_full_logo( true, 'loader__logo' ); // phpcs:ignore ?>
 		</div>
 	</div>
 <?php endif; ?>

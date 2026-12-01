@@ -15,6 +15,9 @@
 		</div>
 
 		<div class="site-footer__grid">
+			<div class="site-footer__logo">
+				<?php echo aedem_full_logo( true ); // phpcs:ignore ?>
+			</div>
 			<div>
 				<h2 class="site-footer__title"><?php esc_html_e( 'Sede', 'aedem' ); ?></h2>
 				<p><?php echo nl2br( esc_html( aedem_opt( 'address' ) ) ); ?></p>

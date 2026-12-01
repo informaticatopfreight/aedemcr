@@ -50,10 +50,10 @@ function aedem_setup() {
 	add_theme_support(
 		'editor-color-palette',
 		array(
-			array( 'name' => __( 'Naranja AEDEM', 'aedem' ), 'slug' => 'naranja', 'color' => '#ff5b1f' ),
-			array( 'name' => __( 'Melocotón', 'aedem' ), 'slug' => 'melocoton', 'color' => '#ffe1cf' ),
-			array( 'name' => __( 'Azul noche', 'aedem' ), 'slug' => 'noche', 'color' => '#101a2e' ),
-			array( 'name' => __( 'Crema', 'aedem' ), 'slug' => 'crema', 'color' => '#faf5ee' ),
+			array( 'name' => __( 'Rojo AEDEM', 'aedem' ), 'slug' => 'rojo', 'color' => '#e1000f' ),
+			array( 'name' => __( 'Rosa suave', 'aedem' ), 'slug' => 'rosa-suave', 'color' => '#fde4e1' ),
+			array( 'name' => __( 'Negro', 'aedem' ), 'slug' => 'negro', 'color' => '#161514' ),
+			array( 'name' => __( 'Crema', 'aedem' ), 'slug' => 'crema', 'color' => '#f7f3ed' ),
 		)
 	);
 
@@ -323,7 +323,10 @@ function aedem_default_site_icon() {
 	if ( has_site_icon() ) {
 		return;
 	}
-	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( AEDEM_URI . '/assets/img/icono.svg' ) );
+	$img = AEDEM_URI . '/assets/img/';
+	printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $img . 'icono-32.png' ) );
+	printf( '<link rel="icon" href="%s" sizes="192x192">' . "\n", esc_url( $img . 'icono-192.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $img . 'icono-180.png' ) );
 }
 add_action( 'wp_head', 'aedem_default_site_icon', 2 );
 add_action( 'admin_head', 'aedem_default_site_icon', 2 );
