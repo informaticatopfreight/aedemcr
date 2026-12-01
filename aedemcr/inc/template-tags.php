@@ -147,7 +147,7 @@ function aedem_date( $format = 'j M Y', $post = null ) {
 
 /**
  * Logo: el que se suba en Personalizar → Identidad del sitio; si no, el símbolo oficial de AEDEMCR
- * (triángulo rojo y monograma EM) con el nombre al lado.
+ * (triángulo rojo y monograma EM) con el nombre de la asociación debajo, como en el logo impreso.
  */
 function aedem_logo() {
 	if ( has_custom_logo() ) {
@@ -156,12 +156,12 @@ function aedem_logo() {
 	}
 	$img = AEDEM_URI . '/assets/img/';
 	printf(
-		'<a class="brand" href="%1$s" rel="home" aria-label="%2$s"><span class="brand__mark"><img class="brand__mark-dark" src="%3$s" alt="" width="775" height="381"><img class="brand__mark-light" src="%4$s" alt="" width="775" height="381"></span><span class="brand__text"><span class="brand__name">AEDEM<b>CR</b></span><span class="brand__tag">%5$s</span></span></a>',
+		'<a class="brand" href="%1$s" rel="home" aria-label="%2$s"><span class="brand__mark"><img class="brand__mark-dark" src="%3$s" alt="" width="775" height="381"><img class="brand__mark-light" src="%4$s" alt="" width="775" height="381"></span><span class="brand__text">%5$s</span></a>',
 		esc_url( home_url( '/' ) ),
 		esc_attr__( 'AEDEMCR, inicio', 'aedem' ),
 		esc_url( $img . 'logo-simbolo.png' ),
 		esc_url( $img . 'logo-simbolo-blanco.png' ),
-		esc_html__( 'Esclerosis Múltiple · Ciudad Real', 'aedem' )
+		'<span>Asociación Española</span><span>de Esclerosis Múltiple</span><span>de Ciudad Real</span>'
 	);
 }
 
