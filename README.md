@@ -63,7 +63,7 @@ Las direcciones de siempre (`/em/sintomas/`, `/colabora/socio/`…) no cambian, 
 - **Horario**: lunes a viernes, de 10:30 a 14:00 (sacado de Contacto).
 - **Nº de inscripción** en el registro de asociaciones (opcional, para el aviso legal).
 - **IBAN** para donativos, si queréis que aparezca en Dona.
-- **Cifras de la portada**: «más de 55.000 personas con EM en España», «diagnóstico entre los 20 y los 40 años» y «18 de diciembre, Día Nacional de la EM». Se pueden cambiar por datos propios (personas atendidas, años de la asociación…).
+- **Cifras de la portada**: «1995, año de fundación», «más de 300 socios» (datos de aedemcr.org) y «18 de diciembre, Día Nacional de la EM».
 
 ## 5. Qué incluye
 
@@ -108,3 +108,7 @@ Colores (`assets/css/main.css`, bloque `:root`): rojo del logo `#e1000f`, negro 
 ## Licencias
 
 Tema GPL-2.0-or-later. GSAP (licencia estándar gratuita de GSAP), Lenis (MIT), Bricolage Grotesque y DM Sans (SIL Open Font License).
+
+## Textos de la sección «Esclerosis múltiple»
+
+`aedemcr/inc/textos-em.php` tiene textos divulgativos para *¿Qué es?*, *Tipos*, *Síntomas*, *Diagnóstico*, *Tratamientos* y *Rehabilitación*. Solo se usan si el tema se instala en un WordPress nuevo. En aedemcr.org esas páginas ya existen y se muestra su propio texto. Si queréis usar los textos nuevos, se pueden copiar y pegar en cada página.

@@ -13,6 +13,7 @@ define( 'AEDEM_URI', get_template_directory_uri() );
 
 require AEDEM_DIR . '/inc/customizer.php';
 require AEDEM_DIR . '/inc/template-tags.php';
+require AEDEM_DIR . '/inc/textos-em.php';
 require AEDEM_DIR . '/inc/content.php';
 require AEDEM_DIR . '/inc/legacy-compat.php';
 require AEDEM_DIR . '/inc/forms.php';

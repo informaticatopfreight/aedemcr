@@ -88,7 +88,7 @@ $aedem_news = new WP_Query(
 			<?php for ( $aedem_i = 1; $aedem_i <= 3; $aedem_i++ ) : ?>
 				<?php if ( aedem_opt( "stat{$aedem_i}_num" ) ) : ?>
 					<div class="stat" data-reveal>
-						<dt class="stat__num"><span data-count="<?php echo esc_attr( preg_replace( '/\D/', '', aedem_opt( "stat{$aedem_i}_num" ) ) ); ?>"><?php echo esc_html( number_format_i18n( (int) preg_replace( '/\D/', '', aedem_opt( "stat{$aedem_i}_num" ) ) ) ); ?></span><small><?php echo esc_html( aedem_opt( "stat{$aedem_i}_suffix" ) ); ?></small></dt>
+						<dt class="stat__num"><span data-count="<?php echo esc_attr( preg_replace( '/\D/', '', aedem_opt( "stat{$aedem_i}_num" ) ) ); ?>"><?php $aedem_n = (int) preg_replace( '/\D/', '', aedem_opt( "stat{$aedem_i}_num" ) ); echo esc_html( $aedem_n < 10000 ? (string) $aedem_n : number_format_i18n( $aedem_n ) ); ?></span><small><?php echo esc_html( aedem_opt( "stat{$aedem_i}_suffix" ) ); ?></small></dt>
 						<dd class="stat__label"><?php echo esc_html( aedem_opt( "stat{$aedem_i}_label" ) ); ?></dd>
 					</div>
 				<?php endif; ?>

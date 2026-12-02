@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
  * Estructura de la web (igual que aedemcr.org).
  */
 function aedem_site_map() {
+	$em = aedem_em_texts();
 	return array(
 		'aedemcr'             => array(
 			'title'    => 'AEDEMCR',
@@ -33,12 +34,12 @@ function aedem_site_map() {
 			'title'    => 'Esclerosis múltiple',
 			'order'    => 2,
 			'children' => array(
-				'que-es-la-esclerosis-multiple' => array( 'title' => '¿Qué es la esclerosis múltiple?', 'order' => 1, 'content' => '<p>La esclerosis múltiple (EM) es una enfermedad crónica del sistema nervioso central (cerebro y médula espinal). El propio sistema inmunitario daña la mielina, la capa que protege las fibras nerviosas, y eso altera la transmisión de los impulsos nerviosos.</p><p>No es contagiosa ni mortal. Suele diagnosticarse entre los 20 y los 40 años y es más frecuente en mujeres.</p>' ),
-				'tipos-de-esclerosis-multiple'  => array( 'title' => 'Tipos de esclerosis múltiple', 'order' => 2 ),
-				'sintomas'                      => array( 'title' => 'Síntomas', 'order' => 3 ),
-				'diagnostico'                   => array( 'title' => 'Diagnóstico', 'order' => 4 ),
-				'tratamientos'                  => array( 'title' => 'Tratamientos', 'order' => 5 ),
-				'rehabilitacion'                => array( 'title' => 'Rehabilitación', 'order' => 6 ),
+				'que-es-la-esclerosis-multiple' => array( 'title' => '¿Qué es la esclerosis múltiple?', 'order' => 1, 'content' => $em['que-es-la-esclerosis-multiple'] ),
+				'tipos-de-esclerosis-multiple'  => array( 'title' => 'Tipos de esclerosis múltiple', 'order' => 2, 'content' => $em['tipos-de-esclerosis-multiple'] ),
+				'sintomas'                      => array( 'title' => 'Síntomas', 'order' => 3, 'content' => $em['sintomas'] ),
+				'diagnostico'                   => array( 'title' => 'Diagnóstico', 'order' => 4, 'content' => $em['diagnostico'] ),
+				'tratamientos'                  => array( 'title' => 'Tratamientos', 'order' => 5, 'content' => $em['tratamientos'] ),
+				'rehabilitacion'                => array( 'title' => 'Rehabilitación', 'order' => 6, 'content' => $em['rehabilitacion'] ),
 			),
 		),
 		'servicios'           => array(

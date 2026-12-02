@@ -236,12 +236,14 @@
 	function initCounters() {
 		$$('[data-count]').forEach(function (el) {
 			var end = parseInt(el.getAttribute('data-count'), 10) || 0;
-			var obj = { v: 0 };
-			el.textContent = '0';
+			var isYear = end >= 1900 && end <= 2100;
+			var obj = { v: isYear ? end - 40 : 0 };
+			var fmt = function (n) { return n < 10000 ? String(n) : n.toLocaleString('es-ES'); };
+			el.textContent = fmt(obj.v);
 			gsap.to(obj, {
 				v: end, duration: 2.4, ease: 'power3.out',
 				scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-				onUpdate: function () { el.textContent = Math.round(obj.v).toLocaleString('es-ES'); }
+				onUpdate: function () { el.textContent = fmt(Math.round(obj.v)); }
 			});
 		});
 	}
